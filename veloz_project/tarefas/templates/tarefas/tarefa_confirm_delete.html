@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir Tarefa - Veloz Project{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        Excluir Tarefa
+    </div>
+    <div class="card-body">
+        <p>Tem certeza que deseja excluir a tarefa <strong>{{ tarefa.titulo }}</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Excluir</button>
+            <a href="{% url 'tarefa_list' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

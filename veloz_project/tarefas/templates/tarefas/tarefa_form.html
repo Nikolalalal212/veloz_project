@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>
+        {% if tarefa %}
+            Editar Tarefa
+        {% else %}
+            Nova Tarefa
+        {% endif %}
+    </h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+       
+        <div class="mb-3">
+            <label for="id_titulo" class="form-label">Título</label>
+            {{ form.titulo }}
+        </div>
+
+      
+        <div class="mb-3">
+            <label for="id_descricao" class="form-label">Descrição</label>
+            {{ form.descricao }}
+        </div>
+
+       
+        <div class="mb-3">
+            <label for="id_status" class="form-label">Status</label>
+            {{ form.status }}
+        </div>
+
+       
+        <div class="mb-3">
+            <label for="id_prioridade" class="form-label">Prioridade</label>
+            {{ form.prioridade }}
+        </div>
+
+       
+        <div class="mb-3">
+            <label for="id_data_inicio" class="form-label">Data de Início</label>
+            {{ form.data_inicio }}
+        </div>
+
+       
+        <div class="mb-3">
+            <label for="id_data_entrega" class="form-label">Data de Entrega</label>
+            {{ form.data_entrega }}
+        </div>
+
+      
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% url 'tarefa_list' projeto.id %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

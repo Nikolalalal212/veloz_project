@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Tarefas do Projeto: {{ projeto.nome }}</h2>
+
+
+    <a href="{% url 'tarefa_create' projeto.id %}" class="btn btn-success mb-3">Nova Tarefa</a>
+
+    {% if tarefas %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                    <th>Prioridade</th>
+                    <th>Início</th>
+                    <th>Entrega</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tarefa in tarefas %}
+                    <tr>
+                        <td>{{ tarefa.titulo }}</td>
+                        <td>{{ tarefa.descricao }}</td>
+                        <td>{{ tarefa.get_status_display }}</td>
+                        <td>{{ tarefa.get_prioridade_display }}</td>
+                        <td>{{ tarefa.data_inicio }}</td>
+                        <td>{{ tarefa.data_entrega }}</td>
+                        <td>
+                            <a href="{% url 'tarefa_update' projeto.id tarefa.id %}" class="btn btn-sm btn-primary">Editar</a>
+                            <a href="{% url 'tarefa_delete' projeto.id tarefa.id %}" class="btn btn-sm btn-danger">Deletar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhuma tarefa encontrada.</p>
+    {% endif %}
+</div>
+{% endblock %}
